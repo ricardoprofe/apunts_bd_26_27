@@ -1,0 +1,1004 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <meta name="author" content="Ricardo Sánchez">
+      
+      
+      
+        <link rel="prev" href="../UD3.4/">
+      
+      
+        <link rel="next" href="../UD3.6/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.4.0">
+    
+    
+      
+        <title>Unitat 3.5. Índexs - Bases de Dades - 1DAM</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.9f615399.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.649f08f9.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Noto Sans";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/my.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="amber">
+  
+    
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#unitat-35-indexs" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Bases de Dades - 1DAM" class="md-header__button md-logo" aria-label="Bases de Dades - 1DAM" data-md-component="logo">
+      
+  <img src="../../stylesheets/logo_me_blanc.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Bases de Dades - 1DAM
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Unitat 3.5. Índexs
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Bases de Dades - 1DAM" class="md-nav__button md-logo" aria-label="Bases de Dades - 1DAM" data-md-component="logo">
+      
+  <img src="../../stylesheets/logo_me_blanc.png" alt="logo">
+
+    </a>
+    Bases de Dades - 1DAM
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bases de Dades - 1DAM
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2">
+        
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    U01 Introducció a les Bases de Dades
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            U01 Introducció a les Bases de Dades
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../U01%20Introducci%C3%B3%20a%20les%20Bases%20de%20Dades/UD1/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 01. Introducció a les Bases de Dades.
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3">
+        
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    U02 Modelatge de Bases de Dades
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            U02 Modelatge de Bases de Dades
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../U02%20Modelatge%20de%20Bases%20de%20Dades/UD2.1/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 2.1. Model Entitat-Relació (E-R)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../U02%20Modelatge%20de%20Bases%20de%20Dades/UD2.2/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 2.2. Model Entitat-Relació Extès (EER)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../U02%20Modelatge%20de%20Bases%20de%20Dades/UD2.3/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 2.3. Disseny de bases de dades, el model relacional
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../U02%20Modelatge%20de%20Bases%20de%20Dades/UD2.4/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 2.4. Diagrama de Martin
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../U02%20Modelatge%20de%20Bases%20de%20Dades/UD2.5/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 2.5. Normalització de bases de dades
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked="">
+        
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    UD3 Creacio de BD
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD3 Creacio de BD
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3.1/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 3.1. Instal·lació de MySQL
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3.2/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 3.2. Creació de BD
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3.3/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 3.3. Creació de taules
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3.4/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 3.4. Modificació de taules
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Unitat 3.5. Índexs
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 3.5. Índexs
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#1-tipus-dindexs" class="md-nav__link">
+    1. Tipus d’índexs
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-indexs-en-mysql" class="md-nav__link">
+    2. Índexs en MySQL
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Índexs en MySQL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-creacio-dindexs" class="md-nav__link">
+    2.1. Creació d’índexs
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-eliminar-indexs" class="md-nav__link">
+    2.2. Eliminar índexs
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-modificar-indexs" class="md-nav__link">
+    2.3. Modificar índexs
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-mostrar-els-indexs" class="md-nav__link">
+    2.4. Mostrar els índexs
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-claus-primaries" class="md-nav__link">
+    2.5. Claus primàries
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-exercicis" class="md-nav__link">
+    3. Exercicis
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencies" class="md-nav__link">
+    Referències
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3.6/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 3.6. Seguretat
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#1-tipus-dindexs" class="md-nav__link">
+    1. Tipus d’índexs
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-indexs-en-mysql" class="md-nav__link">
+    2. Índexs en MySQL
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Índexs en MySQL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-creacio-dindexs" class="md-nav__link">
+    2.1. Creació d’índexs
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-eliminar-indexs" class="md-nav__link">
+    2.2. Eliminar índexs
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-modificar-indexs" class="md-nav__link">
+    2.3. Modificar índexs
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-mostrar-els-indexs" class="md-nav__link">
+    2.4. Mostrar els índexs
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-claus-primaries" class="md-nav__link">
+    2.5. Claus primàries
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-exercicis" class="md-nav__link">
+    3. Exercicis
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencies" class="md-nav__link">
+    Referències
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="unitat-35-indexs">Unitat 3.5. Índexs</h1>
+<p><strong>L’índex</strong> d’una base de dades és una estructura de dades que millora la velocitat de les operacions mitjançant un identificador únic de cada fila d’una taula, i permet un accés ràpid als registres d’una taula en una base de dades.</p>
+<p>L’índex té un funcionament similar a l’índex d’un llibre: guarda parelles d’elements, és a dir, l’element que es vol indexar i la seua posició en la base de dades. Per a buscar un element indexat, només cal buscar-lo en l’índex i, una vegada trobat, retornar el registre que es troba en la posició marcada per l’índex.</p>
+<p>Els índexs poden crear-se utilitzant una o més columnes, i proporcionen la base tant per a cerques ràpides a l’atzar com per a un accés ordenat i eficient als registres.</p>
+<p>L’espai en disc necessari per a emmagatzemar l’índex és típicament menor que l’espai d’emmagatzematge de la taula, ja que els índexs generalment només contenen els camps clau segons els quals s’ordenarà la taula i exclouen la resta dels detalls d’aquesta. Això fa possible emmagatzemar en memòria els índexs de taules que no hi cabrien.</p>
+<p>Els índexs poden definir-se com a <strong>únics</strong> o <strong>no únics</strong>. Un índex únic actua com una restricció en la taula, ja que impedeix files idèntiques en l’índex.</p>
+<p>Els índexs en MySQL es construeixen sobre <strong>arbres B-tree</strong>, unes estructures de dades que acceleren les cerques. MySQL també permet altres tipus d’estructures per als índexs, com les funcions <strong>hash</strong>.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../images/b-tree.jpg" data-title="Arbre B-tree" data-desc-position="bottom"><img alt="Arbre B-tree" src="../images/b-tree.jpg"></a></p>
+<h2 id="1-tipus-dindexs">1. Tipus d’índexs</h2>
+<p><strong>Parcials:</strong> són índexs que es creen sobre una part d’un camp en lloc de sobre tot el camp. Això és útil en camps de text amb molts caràcters, perquè permet definir el nombre de caràcters que s’inclouran en l’índex. Per exemple, si crearem l’índex següent sobre un camp de tipus blog, que té una mida de 255 caràcters:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">entradas</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">ind_contenido</span><span class="w"> </span><span class="p">(</span><span class="n">contenido</span><span class="p">(</span><span class="mi">10</span><span class="p">));</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>es reduiria la mida de l’índex als 10 primers caràcters o bytes.</p>
+<p><strong>Multicolumna:</strong> es poden crear índexs sobre més d’una columna:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">entradas</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">ind_cont_fecha</span><span class="w"> </span><span class="p">(</span><span class="n">contenido</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span><span class="w"> </span><span class="n">fecha</span><span class="p">);</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>En aquest cas, l’índex es crea sobre els 10 primers caràcters del camp <code>contenido</code> i sobre el camp <code>fecha</code>. Això permetrà fer cerques ràpides sobre qualsevol d’aquests camps o sobre la combinació d’ambdós.</p>
+<h2 id="2-indexs-en-mysql">2. Índexs en MySQL</h2>
+<p>En MySQL hi ha cinc tipus d’índexs:</p>
+<ul>
+<li><strong>PRIMARY KEY:</strong> aquest índex s’ha creat per a generar consultes especialment ràpides, ha de ser únic i no admet l’emmagatzematge de valors nuls. Es crea sobre la clau primària de les taules i convé que siguen numèrics o autonumèrics.</li>
+<li><strong>KEY o INDEX:</strong> MySQL els utilitza indistintament; permeten crear índexs sobre una columna, sobre diverses columnes o sobre parts d’una columna.</li>
+<li><strong>UNIQUE:</strong> aquest tipus d’índex no permet l’emmagatzematge de valors iguals.</li>
+<li><strong>FULLTEXT:</strong> permeten fer cerques de paraules en textos llargs. Només es poden utilitzar sobre columnes <code>CHAR</code>, <code>VARCHAR</code> o <code>TEXT</code>.</li>
+<li><strong>SPATIAL:</strong> aquest tipus d’índexs només es pot utilitzar sobre columnes de dades geomètriques (espacials).</li>
+</ul>
+<h3 id="21-creacio-dindexs">2.1. Creació d’índexs</h3>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="p">[</span><span class="k">UNIQUE</span><span class="o">|</span><span class="n">FULLTEXT</span><span class="o">|</span><span class="n">SPATIAL</span><span class="p">]</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">index_name</span>
+<span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="n">tbl_name</span><span class="w"> </span><span class="p">(</span><span class="n">col_name1</span><span class="w"> </span><span class="p">[(</span><span class="k">length</span><span class="p">)]</span><span class="w"> </span><span class="p">[</span><span class="k">ASC</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="k">DESC</span><span class="p">],</span><span class="n">col_name2</span><span class="w"> </span><span class="p">...)</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Normalment, es creen tots els índexs d’una taula quan es crea la mateixa taula amb <code>CREATE TABLE</code>. <code>CREATE INDEX</code> permet afegir índexs a taules existents.</p>
+<p>Un exemple de creació de taula amb índexs seria:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">clientes</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">INT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="n">AUTO_INCREMENT</span><span class="p">,</span>
+<span class="w">    </span><span class="n">nombre</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">dni</span><span class="w"> </span><span class="nb">CHAR</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">fecha_nac</span><span class="w"> </span><span class="nb">DATE</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">),</span>
+<span class="w">    </span><span class="k">UNIQUE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">ind_dni</span><span class="w"> </span><span class="p">(</span><span class="n">dni</span><span class="p">),</span>
+<span class="w">    </span><span class="k">INDEX</span><span class="w"> </span><span class="n">ind_nac_nombre</span><span class="w"> </span><span class="p">(</span><span class="n">fecha_nac</span><span class="p">,</span><span class="w"> </span><span class="n">nombre</span><span class="p">)</span>
+<span class="p">);</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Una llista de columnes de la forma <code>(col1, col2, ...)</code> crea un índex de múltiples columnes. Els valors de l’índex es formen en concatenar els valors de les columnes indicades.</p>
+<p>Per a les columnes <code>CHAR</code> i <code>VARCHAR</code>, els índexs podem crear <strong>índexs parcials</strong>, per usar només una part d’una columna, mitjançant <code>col_name(length)</code>, per a indexar un prefix format pels primers <code>length</code> caràcters de cada valor de la columna.</p>
+<p><strong>Exemples:</strong></p>
+<p>Creació d'un <strong>índex que admet duplicats</strong> sobre el camp nom de la taula persona:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_nom</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">persona</span><span class="w"> </span><span class="p">(</span><span class="n">nom</span><span class="p">);</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Creació d'un <strong>índex parcial</strong> que admet duplicats sobre el camp nom de la taula persona:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_nom</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">persona</span><span class="w"> </span><span class="p">(</span><span class="n">nom</span><span class="p">(</span><span class="mi">10</span><span class="p">));</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Creació d'un <strong>índex descendent</strong> sobre el camp data_naixement de la taula persona:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_data_naixement</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">persona</span><span class="w"> </span><span class="p">(</span><span class="n">data_naixement</span><span class="w"> </span><span class="k">DESC</span><span class="p">);</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Creació d'un <strong>índex que no admet duplicats</strong> sobre el camp dni de la taula persona:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">UNIQUE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_dni</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">persona</span><span class="w"> </span><span class="p">(</span><span class="n">dni</span><span class="p">);</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Mateixa consulta però amb <code>ALTER TABLE</code>:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">clientes</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">UNIQUE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_dni</span><span class="w"> </span><span class="p">(</span><span class="n">dni</span><span class="p">);</span><span class="w"> </span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Creació d'un <strong>índex multicolumna</strong>:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_nom_data</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">persona</span><span class="w"> </span><span class="p">(</span><span class="n">nom</span><span class="p">,</span><span class="w"> </span><span class="n">data_naixement</span><span class="p">);</span>
+</code></pre></div></td></tr></tbody></table></div>
+<h3 id="22-eliminar-indexs">2.2. Eliminar índexs</h3>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">DROP</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">index_name</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">tbl_name</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p><code>DROP INDEX</code> esborra l’índex anomenat <code>index_name</code> de la taula <code>tbl_name</code>. També es poden eliminar mitjançant <code>ALTER TABLE</code>.</p>
+<p><strong>Exemples:</strong></p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">DROP</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_dni</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">persona</span><span class="p">;</span>
+
+<span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">persona</span><span class="w"> </span><span class="k">DROP</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_dni</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<h3 id="23-modificar-indexs">2.3. Modificar índexs</h3>
+<p>No es poden modificar els índexs en MySQL. Per a fer-ho, cal eliminar l’índex que volem modificar i tornar-lo a crear amb les noves característiques.</p>
+<h3 id="24-mostrar-els-indexs">2.4. Mostrar els índexs</h3>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">SHOW</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">tbl_name</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p><code>SHOW INDEX</code> retorna els camps següents:</p>
+<table>
+<thead>
+<tr>
+<th>Camp</th>
+<th>Descripció</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Table</code></td>
+<td>El nom de la taula.</td>
+</tr>
+<tr>
+<td><code>Non_unique</code></td>
+<td><code>0</code> si l’índex no pot tindre duplicats, <code>1</code> si en pot tindre.</td>
+</tr>
+<tr>
+<td><code>Key_name</code></td>
+<td>El nom de l’índex.</td>
+</tr>
+<tr>
+<td><code>Seq_in_index</code></td>
+<td>El número de seqüència de la columna dins de l’índex, començant per <code>1</code>.</td>
+</tr>
+<tr>
+<td><code>Column_name</code></td>
+<td>El nom de la columna.</td>
+</tr>
+<tr>
+<td><code>Collation</code></td>
+<td>La manera com s’ordena la columna dins de l’índex. En MySQL, pot tindre els valors <code>'A'</code> (ascendent) o <code>'D'</code> (descendent).</td>
+</tr>
+<tr>
+<td><code>Cardinality</code></td>
+<td>El nombre de valors únics en l’índex. La cardinalitat es calcula a partir d’estadístiques emmagatzemades com a enters; per tant, no cal fer aproximacions en taules xicotetes.</td>
+</tr>
+<tr>
+<td><code>Sub_part</code></td>
+<td>El nombre de caràcters indexats si la columna està indexada parcialment. <code>NULL</code> si s’indexa la columna completa.</td>
+</tr>
+<tr>
+<td><code>Packed</code></td>
+<td>Indica la manera com s’empaqueta la clau. <code>NULL</code> si no s’empaqueta.</td>
+</tr>
+<tr>
+<td><code>Null</code></td>
+<td>Conté <code>YES</code> si la columna pot contindre valors nuls i <code>''</code> si no.</td>
+</tr>
+<tr>
+<td><code>Index_type</code></td>
+<td>El mètode d’índex utilitzat (<code>BTREE</code>, <code>FULLTEXT</code>, <code>HASH</code>, <code>RTREE</code>).</td>
+</tr>
+<tr>
+<td><code>Comment</code></td>
+<td>Comentaris diversos. Abans de MySQL 4.0.2, quan es va afegir la columna <code>Index_type</code>, <code>Comment</code> indicava si un índex era <code>FULLTEXT</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Exemples:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">SHOW</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">mytable</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">mydb</span><span class="p">;</span>
+
+<span class="k">SHOW</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">mydb</span><span class="p">.</span><span class="n">mytable</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>També podem veure informació bàsica sobre els índexs d’una taula amb la instrucció <code>DESCRIBE nom_taula</code>. Els valors de la columna <code>Key</code> poden ser:</p>
+<ul>
+<li><code>PRI</code>: La columna és part de la clau primària.</li>
+<li><code>UNI</code>: La columna és part d’un índex únic.</li>
+<li><code>MUL</code>: La columna és part d’un índex que admet duplicats.</li>
+</ul>
+<h3 id="25-claus-primaries">2.5. Claus primàries</h3>
+<p>Cal recordar que les claus primàries també són índexs creats sobre camps únics i no nuls, i que poden estar formades per un o diversos camps.</p>
+<p>Per a crear-les i eliminar-les s’utilitzen les ordres següents:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">nombre_tabla</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">campo1</span><span class="w"> </span><span class="p">[,</span><span class="w"> </span><span class="n">campo2</span><span class="err">…</span><span class="p">]);</span>
+
+<span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">nombre_tabla</span><span class="w"> </span><span class="k">DROP</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<h2 id="3-exercicis">3. Exercicis</h2>
+<ol>
+<li>Crea una taula anomenada <code>empleats</code> amb els camps següents: <code>id</code> (enter, clau primària), <code>nom</code> (fins a 50 caràcters), <code>cognoms</code> (fins a 100 caràcters), <code>email</code> (fins a 40 caràcters) i <code>data_naixement</code> (data).</li>
+<li>Afegeix un índex únic sobre el camp <code>email</code></li>
+<li>Afegeix un índex multicolumna sobre els camps <code>cognoms</code> i <code>data_naixement</code>.</li>
+<li>Crea un index parcial sobre el camp <code>nom</code> amb els 10 primers caràcters.</li>
+<li>Mostra els índexs de la taula creada.</li>
+<li>Elimina l’índex únic sobre el camp <code>email</code> i mostra de nou els índexs de la taula.</li>
+<li>Elimina l’índex multicolumna sobre els camps <code>cognoms</code> i <code>data_naixement</code> i mostra de nou els índexs de la taula.</li>
+</ol>
+<h2 id="referencies">Referències</h2>
+<ul>
+<li><a href="https://dev.mysql.com/doc/refman/9.7/en/create-index.html">CREATE INDEX</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/9.7/en/drop-index.html">DROP INDEX</a></li>
+</ul>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.instant", "navigation.expand", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a264c092.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.4e0fa4ba.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

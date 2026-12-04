@@ -647,6 +647,46 @@
 
               
             
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3.5/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 3.5. Índexs
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3.6/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 3.6. Seguretat
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -812,7 +852,7 @@
 <tr>
 <td>Enters</td>
 <td><code>TINYINT</code></td>
-<td>Enter entre -128 i 127</td>
+<td>Enter entre -128 i 127 (1 byte)</td>
 </tr>
 <tr>
 <td>Enters</td>
@@ -822,22 +862,22 @@
 <tr>
 <td>Enters</td>
 <td><code>SMALLINT</code></td>
-<td>Enters entre -32.768 i 32.767</td>
+<td>Enters entre -32.768 i 32.767  (2 bytes)</td>
 </tr>
 <tr>
 <td>Enters</td>
 <td><code>MEDIUMINT</code></td>
-<td>Enters entre -8.388.608 i 8.388.607</td>
+<td>Enters entre -8.388.608 i 8.388.607 (3 bytes)</td>
 </tr>
 <tr>
 <td>Enters</td>
 <td><code>INT</code> o <code>INTEGER</code></td>
-<td>Enters entre -2.147.483.648 i 2.147.483.647</td>
+<td>Enters entre -2.147.483.648 i 2.147.483.647 (4 bytes)</td>
 </tr>
 <tr>
 <td>Enters</td>
 <td><code>BIGINT</code></td>
-<td>Enters entre -9.223.372.036.854.775.808 i 9.223.372.036.854.775.807</td>
+<td>Enters entre -9.223.372.036.854.775.808 i 9.223.372.036.854.775.807 (8 bytes)</td>
 </tr>
 <tr>
 <td>Decimals</td>
@@ -882,17 +922,17 @@
 <tr>
 <td>Text</td>
 <td><code>CHAR(n)</code></td>
-<td>Fins 255 caràcters abans de versió 5.03. Fins 65.000 en versions posteriors.</td>
+<td>Fins 255 caràcters.</td>
 </tr>
 <tr>
 <td>Text</td>
 <td><code>VARCHAR(n)</code></td>
-<td>Similar a <code>CHAR</code>, ocupa menys però les consultes són més lentes.</td>
+<td>Similar a <code>CHAR</code>, ocupa menys però les consultes són més lentes. Fins 65.535 caràcters.</td>
 </tr>
 <tr>
 <td>Text</td>
 <td><code>TEXT</code></td>
-<td>Fins 65.000 caràcters.</td>
+<td>Per a textos llargs.</td>
 </tr>
 <tr>
 <td>Altres</td>
@@ -901,7 +941,7 @@
 </tr>
 </tbody>
 </table>
-<p><a href="https://dev.mysql.com/doc/refman/8.0/en/data-types.html">MySQL Data Types</a></p>
+<p><a href="https://dev.mysql.com/doc/refman/9.7/en/data-types.html">MySQL Data Types</a></p>
 <h3 id="11-tipus-numerics">1.1. Tipus numèrics</h3>
 <p>Els tipus numèrics es poden classificar en <strong>enters</strong> i <strong>decimals</strong>. Els enters són números sense decimals, mentre que els decimals són números amb decimals.</p>
 <p>Per als enters, podem utilitzar els tipus <code>TINYINT</code>, <code>SMALLINT</code>, <code>MEDIUMINT</code>, <code>INT</code> i <code>BIGINT</code>. Aquests tipus de dades tenen diferents rangs de valors que poden emmagatzemar.</p>
@@ -915,7 +955,33 @@
 <a href="https://dev.mysql.com/doc/refman/8.0/en/char.html">CHAR i VARCHAR</a></li>
 </ul>
 <p>Utilitzarem <code>CHAR</code> quan sapiguem que totes les dades tindran la mateixa longitud, com per exemple un codi postal. En canvi, utilitzarem <code>VARCHAR</code> quan les dades poden tenir longitud variable, com per exemple un nom o una adreça.</p>
-<p>El tipus <code>TEXT</code> s'utilitza per a emmagatzemar grans quantitats de text, com per exemple un article o un comentari. Aquest tipus de dades pot emmagatzemar fins a 65.000 caràcters.</p>
+<p>El tipus <code>TEXT</code> s'utilitza per a emmagatzemar grans quantitats de text, com per exemple un article o un comentari. Aquest tipus de dades té 4 variants segons la grandària del text que volem emmagatzemar:</p>
+<table>
+<thead>
+<tr>
+<th>Tipus</th>
+<th>Grandària màxima</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TINYTEXT</code></td>
+<td>255 caràcters</td>
+</tr>
+<tr>
+<td><code>TEXT</code></td>
+<td>65.535 caràcters (64 KB)</td>
+</tr>
+<tr>
+<td><code>MEDIUMTEXT</code></td>
+<td>16.777.215 caràcters (16 MB)</td>
+</tr>
+<tr>
+<td><code>LONGTEXT</code></td>
+<td>4.294.967.295 caràcters (4 GB)</td>
+</tr>
+</tbody>
+</table>
 <h3 id="13-tipus-de-data-i-hora">1.3. Tipus de data i hora</h3>
 <ul>
 <li><code>DATE</code> guarda dates en el format any-mes-dia (<code>'0000-00-00'</code>).</li>
@@ -983,17 +1049,17 @@
 <tr>
 <td><code>SHOW TABLES;</code></td>
 <td>Mostra les taules que hi ha en la base de dades actual.</td>
-<td><a href="https://dev.mysql.com/doc/refman/8.0/en/show-tables.html">SHOW TABLES</a></td>
+<td><a href="https://dev.mysql.com/doc/refman/9.7/en/show-tables.html">SHOW TABLES</a></td>
 </tr>
 <tr>
 <td><code>DESCRIBE</code> o <code>DESC nom_taula;</code></td>
 <td>Mostra la informació de les columnes d'una taula, com ara el nom, tipus de dades, si pot ser nul·la, si és clau primària, etc.</td>
-<td><a href="https://dev.mysql.com/doc/refman/8.0/en/describe.html">DESCRIBE</a></td>
+<td><a href="https://dev.mysql.com/doc/refman/9.7/en/describe.html">DESCRIBE</a></td>
 </tr>
 <tr>
 <td><code>SHOW CREATE TABLE nom_taula;</code></td>
 <td>Mostra la instrucció SQL que es va utilitzar per a crear una taula, incloent les claus primàries i foranes.</td>
-<td><a href="https://dev.mysql.com/doc/refman/8.0/en/show-create-table.html">SHOW CREATE TABLE</a></td>
+<td><a href="https://dev.mysql.com/doc/refman/9.7/en/show-create-table.html">SHOW CREATE TABLE</a></td>
 </tr>
 </tbody>
 </table>
@@ -1343,8 +1409,8 @@ PAIS = nom[PK] + continent
 </ul>
 <h2 id="referencies">Referències</h2>
 <ul>
-<li><a href="https://dev.mysql.com/doc/refman/8.4/en/">MySQL Documentation</a></li>
-<li><a href="https://dev.mysql.com/doc/refman/8.0/en/data-types.html">MySQL Data Types</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/9.7/en/">MySQL Documentation</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/9.7/en/data-types.html">MySQL Data Types</a></li>
 </ul>
 
 

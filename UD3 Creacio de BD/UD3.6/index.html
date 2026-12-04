@@ -1,0 +1,1324 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <meta name="author" content="Ricardo Sánchez">
+      
+      
+      
+        <link rel="prev" href="../UD3.5/">
+      
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.4.0">
+    
+    
+      
+        <title>Unitat 3.6. Seguretat - Bases de Dades - 1DAM</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.9f615399.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.649f08f9.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Noto Sans";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/my.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="amber">
+  
+    
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#unitat-36-seguretat" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Bases de Dades - 1DAM" class="md-header__button md-logo" aria-label="Bases de Dades - 1DAM" data-md-component="logo">
+      
+  <img src="../../stylesheets/logo_me_blanc.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Bases de Dades - 1DAM
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Unitat 3.6. Seguretat
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Bases de Dades - 1DAM" class="md-nav__button md-logo" aria-label="Bases de Dades - 1DAM" data-md-component="logo">
+      
+  <img src="../../stylesheets/logo_me_blanc.png" alt="logo">
+
+    </a>
+    Bases de Dades - 1DAM
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bases de Dades - 1DAM
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2">
+        
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    U01 Introducció a les Bases de Dades
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            U01 Introducció a les Bases de Dades
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../U01%20Introducci%C3%B3%20a%20les%20Bases%20de%20Dades/UD1/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 01. Introducció a les Bases de Dades.
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3">
+        
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    U02 Modelatge de Bases de Dades
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            U02 Modelatge de Bases de Dades
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../U02%20Modelatge%20de%20Bases%20de%20Dades/UD2.1/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 2.1. Model Entitat-Relació (E-R)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../U02%20Modelatge%20de%20Bases%20de%20Dades/UD2.2/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 2.2. Model Entitat-Relació Extès (EER)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../U02%20Modelatge%20de%20Bases%20de%20Dades/UD2.3/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 2.3. Disseny de bases de dades, el model relacional
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../U02%20Modelatge%20de%20Bases%20de%20Dades/UD2.4/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 2.4. Diagrama de Martin
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../U02%20Modelatge%20de%20Bases%20de%20Dades/UD2.5/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 2.5. Normalització de bases de dades
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked="">
+        
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    UD3 Creacio de BD
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD3 Creacio de BD
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3.1/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 3.1. Instal·lació de MySQL
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3.2/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 3.2. Creació de BD
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3.3/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 3.3. Creació de taules
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3.4/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 3.4. Modificació de taules
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3.5/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 3.5. Índexs
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Unitat 3.6. Seguretat
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 3.6. Seguretat
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#1-usuaris" class="md-nav__link">
+    1. Usuaris
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Usuaris">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-creacio-dusuaris" class="md-nav__link">
+    1.1. Creació d’usuaris
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-consultar-els-usuaris" class="md-nav__link">
+    1.2. Consultar els usuaris
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-canviar-el-nom-dun-usuari" class="md-nav__link">
+    1.3. Canviar el nom d’un usuari
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-canviar-la-contrasenya-dun-usuari" class="md-nav__link">
+    1.4. Canviar la contrasenya d’un usuari
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-eliminar-un-usuari-de-mysql" class="md-nav__link">
+    1.5. Eliminar un usuari de MySQL
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-modificar-usuaris-de-mysql" class="md-nav__link">
+    1.6. Modificar usuaris de MySQL
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-permisos" class="md-nav__link">
+    2. Permisos
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Permisos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-assignar-privilegis-a-lusuari-amb-grant" class="md-nav__link">
+    2.1. Assignar privilegis a l’usuari amb GRANT
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-visualitzar-els-privilegis-dun-usuari-amb-show-grants" class="md-nav__link">
+    2.2. Visualitzar els privilegis d’un usuari amb SHOW GRANTS
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-eliminar-permisos" class="md-nav__link">
+    2.3. Eliminar permisos
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-flush-privileges" class="md-nav__link">
+    2.4. FLUSH PRIVILEGES
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-exercicis-dusuaris-i-permisos" class="md-nav__link">
+    2.5. Exercicis d'usuaris i permisos
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-copies-de-seguretat" class="md-nav__link">
+    3. Còpies de seguretat
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Còpies de seguretat">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31creacio-de-copies-de-seguretat-amb-mysqldump" class="md-nav__link">
+    3.1.Creació de còpies de seguretat amb mysqldump
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-restauracio-de-copies-de-seguretat-amb-mysql" class="md-nav__link">
+    3.2. Restauració de còpies de seguretat amb mysql
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-creacio-i-restauracio-de-copies-de-seguretat-amb-contenidors-docker" class="md-nav__link">
+    3.3 Creació i restauració de còpies de seguretat amb contenidors Docker
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-exercicis" class="md-nav__link">
+    3.4. Exercicis
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencies" class="md-nav__link">
+    Referències
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#1-usuaris" class="md-nav__link">
+    1. Usuaris
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Usuaris">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-creacio-dusuaris" class="md-nav__link">
+    1.1. Creació d’usuaris
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-consultar-els-usuaris" class="md-nav__link">
+    1.2. Consultar els usuaris
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-canviar-el-nom-dun-usuari" class="md-nav__link">
+    1.3. Canviar el nom d’un usuari
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-canviar-la-contrasenya-dun-usuari" class="md-nav__link">
+    1.4. Canviar la contrasenya d’un usuari
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-eliminar-un-usuari-de-mysql" class="md-nav__link">
+    1.5. Eliminar un usuari de MySQL
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-modificar-usuaris-de-mysql" class="md-nav__link">
+    1.6. Modificar usuaris de MySQL
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-permisos" class="md-nav__link">
+    2. Permisos
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Permisos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-assignar-privilegis-a-lusuari-amb-grant" class="md-nav__link">
+    2.1. Assignar privilegis a l’usuari amb GRANT
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-visualitzar-els-privilegis-dun-usuari-amb-show-grants" class="md-nav__link">
+    2.2. Visualitzar els privilegis d’un usuari amb SHOW GRANTS
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-eliminar-permisos" class="md-nav__link">
+    2.3. Eliminar permisos
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-flush-privileges" class="md-nav__link">
+    2.4. FLUSH PRIVILEGES
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-exercicis-dusuaris-i-permisos" class="md-nav__link">
+    2.5. Exercicis d'usuaris i permisos
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-copies-de-seguretat" class="md-nav__link">
+    3. Còpies de seguretat
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Còpies de seguretat">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31creacio-de-copies-de-seguretat-amb-mysqldump" class="md-nav__link">
+    3.1.Creació de còpies de seguretat amb mysqldump
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-restauracio-de-copies-de-seguretat-amb-mysql" class="md-nav__link">
+    3.2. Restauració de còpies de seguretat amb mysql
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-creacio-i-restauracio-de-copies-de-seguretat-amb-contenidors-docker" class="md-nav__link">
+    3.3 Creació i restauració de còpies de seguretat amb contenidors Docker
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-exercicis" class="md-nav__link">
+    3.4. Exercicis
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencies" class="md-nav__link">
+    Referències
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="unitat-36-seguretat">Unitat 3.6. Seguretat</h1>
+<p>En aquesta unitat aprendrem a gestionar els usuaris i permisos d’una base de dades, així com a realitzar còpies de seguretat, importar i exportar dades.</p>
+<h2 id="1-usuaris">1. Usuaris</h2>
+<p>En MySQL, el nom d’un usuari està compost pel nom seguit del signe <code>@</code> i, després, l’ordinador des del qual aquest usuari es connecta. S’assumeix que no és el mateix l’usuari <code>pepe@192.168.1.35</code> que <code>pepe@192.168.1.36</code>: és a dir, hi ha diferents usuaris amb el nom <code>pepe</code> i, per tant, tindran privilegis diferents segons de quin <code>pepe</code> parlem, d’acord amb la màquina o la xarxa des de la qual es connecten.</p>
+<p>A partir d’aquesta idea, quan un usuari es connecta, primer es comprova si té permís per a fer-ho, suposant que la contrasenya siga correcta. Després, cada operació que intenta realitzar serà controlada per a saber si es permet o no.</p>
+<p>La <strong>taula <code>mysql.user</code></strong> és la taula <code>user</code> de la base de dades <code>mysql</code>, que conté la informació sobre els usuaris de MySQL. Ací s’observa una de les particularitats de MySQL: els usuaris utilitzen un nom seguit del host. Podem veure el llistat d’usuaris amb la següent instrucció:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">user</span><span class="p">,</span><span class="w"> </span><span class="k">host</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">mysql</span><span class="p">.</span><span class="k">user</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>En MySQL, el <strong>nom d’usuari</strong> ha de complir aquestes condicions:</p>
+<ul>
+<li>Tindre un màxim de 16 caràcters.</li>
+<li>Començar per una lletra.</li>
+<li>No poder repetir-se per al mateix host.</li>
+<li>Si l’usuari porta espais en blanc, es col·loca entre cometes simples, exemple: <code>'usuari amb espais'@localhost</code>. Encara que es sol escriure sempre entre cometes simples.</li>
+</ul>
+<p>Per a la part que fa referència al <strong>host</strong>, es pot utilitzar:</p>
+<ul>
+<li>Adreces IP, com <code>192.168.1.10</code>.</li>
+<li>Noms de host, com <code>localhost</code> o qualsevol altre nom reconegut pel nostre servidor DNS.</li>
+<li>Adreces IP amb màscara, com <code>192.168.1.0/255.255.255.0</code>; només són vàlides les de 8, 16, 24 o 32 bits.</li>
+<li>Adreces IP amb el comodí <code>%</code>, per exemple <code>192.168.%.%</code>, que representa qualsevol màquina de la xarxa <code>192.168.0.0</code>.</li>
+</ul>
+<p>En els dos últims punts anteriors, el host s’escriu entre cometes simples.</p>
+<p>Cada usuari té associada una contrasenya, així com una sèrie d’operacions possibles que pot realitzar.</p>
+<p>Les consultes per a administrar usuaris i permisos formen part del <strong>DCL</strong> (Data Control Language).</p>
+<h3 id="11-creacio-dusuaris">1.1. Creació d’usuaris</h3>
+<p>L’ordre <code>CREATE USER</code> de MySQL ens permetrà crear usuaris i assignar-los una contrasenya amb el paràmetre <code>IDENTIFIED BY</code>. Més endavant veurem que aquest pas es pot evitar utilitzant directament l’ordre <code>GRANT</code> per a crear l’usuari i assignar-li privilegis en un únic pas.</p>
+<p>La sintaxi és la següent:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="k">user</span><span class="o">@</span><span class="k">host</span><span class="w"> </span><span class="p">[</span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">'password'</span><span class="p">]</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Així doncs, si volguérem crear un usuari anomenat <code>foo</code> amb la clau <code>mypassword</code>, executaríem l’ordre següent:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="s1">'foo'</span><span class="o">@</span><span class="s1">'localhost'</span><span class="w"> </span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">'mypassword'</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Es poden crear usuaris sense indicar contrasenyes. El nom d’usuari ha d’incloure el host, com es va comentar en l’apartat anterior; en cas contrari, s’usarà el host <code>'%'</code>, que representa qualsevol màquina, és a dir, un usuari global.</p>
+<p>L’apartat <code>IDENTIFIED BY</code>, que permet indicar la contrasenya, no és obligatori. Si no s’utilitza, la contrasenya de l’usuari queda en blanc, una situació gens recomanable.</p>
+<p>L’ordre <code>CREATE USER</code> xifra la contrasenya, de manera que no cal utilitzar <code>PASSWORD()</code>.</p>
+<h3 id="12-consultar-els-usuaris">1.2. Consultar els usuaris</h3>
+<p>La taula <code>mysql.user</code> conté la llista completa d’usuaris. Modificar aquesta taula permet modificar els usuaris, de manera que les instruccions <code>INSERT</code>, <code>DELETE</code> o <code>UPDATE</code> sobre ella afigen, modifiquen o eliminen usuaris. Tanmateix, no es recomana ni <code>INSERT</code> ni <code>DELETE</code>, ja que existeixen les instruccions estàndard de creació i eliminació d’usuaris.</p>
+<p>Les columnes principals d’aquesta taula són <code>user</code>, <code>host</code> i <code>authentication_string</code> (contrasenya).</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">mysql</span><span class="o">&gt;</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="k">user</span><span class="p">,</span><span class="w"> </span><span class="k">host</span><span class="p">,</span><span class="w"> </span><span class="n">authentication_string</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">mysql</span><span class="p">.</span><span class="k">user</span><span class="p">;</span>
+<span class="o">+</span><span class="c1">------------------+-----------+-------------------------------------------+</span>
+<span class="o">|</span><span class="w"> </span><span class="k">user</span><span class="w">             </span><span class="o">|</span><span class="w"> </span><span class="k">host</span><span class="w">      </span><span class="o">|</span><span class="w"> </span><span class="n">authentication_string</span><span class="w">                     </span><span class="o">|</span>
+<span class="o">+</span><span class="c1">------------------+-----------+-------------------------------------------+</span>
+<span class="o">|</span><span class="w"> </span><span class="n">root</span><span class="w">             </span><span class="o">|</span><span class="w"> </span><span class="n">localhost</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="o">*</span><span class="n">F1F5E21E35407D884A6CD4A731AEBFB6AF209E1B</span><span class="w"> </span><span class="o">|</span>
+<span class="o">|</span><span class="w"> </span><span class="n">mysql</span><span class="p">.</span><span class="n">sys</span><span class="w">        </span><span class="o">|</span><span class="w"> </span><span class="n">localhost</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="o">*</span><span class="n">THISISNOTAVALIDPASSWORDTHATCANBEUSEDHERE</span><span class="w"> </span><span class="o">|</span>
+<span class="o">|</span><span class="w"> </span><span class="n">debian</span><span class="o">-</span><span class="n">sys</span><span class="o">-</span><span class="n">maint</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">localhost</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="o">*</span><span class="n">E19D111445DD845CCCBE3355FB7D53CFC34A1AE0</span><span class="w"> </span><span class="o">|</span>
+<span class="o">|</span><span class="w"> </span><span class="n">root</span><span class="w">             </span><span class="o">|</span><span class="w"> </span><span class="o">%</span><span class="w">         </span><span class="o">|</span><span class="w"> </span><span class="o">*</span><span class="mi">9</span><span class="n">U7260298532DE570037EF28825286A6F2BFBAB6</span><span class="w"> </span><span class="o">|</span>
+<span class="o">|</span><span class="w"> </span><span class="n">phpmyadmin</span><span class="w">       </span><span class="o">|</span><span class="w"> </span><span class="n">localhost</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="o">*</span><span class="n">UOP260298532DE570037EF28825286A6F2BFBAB6</span><span class="w"> </span><span class="o">|</span>
+<span class="o">+</span><span class="c1">------------------+-----------+-------------------------------------------+</span>
+<span class="mi">5</span><span class="w"> </span><span class="k">rows</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">set</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="p">.</span><span class="mi">00</span><span class="w"> </span><span class="n">sec</span><span class="p">)</span>
+</code></pre></div></td></tr></tbody></table></div>
+<h3 id="13-canviar-el-nom-dun-usuari">1.3. Canviar el nom d’un usuari</h3>
+<p>S’utilitza l’ordre no estàndard <code>RENAME USER</code>, de la manera següent:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">RENAME</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="n">nom_antic</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">nom_nou</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<h3 id="14-canviar-la-contrasenya-dun-usuari">1.4. Canviar la contrasenya d’un usuari</h3>
+<p>S’utilitza l’ordre <code>SET PASSWORD</code>:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">SET</span><span class="w"> </span><span class="n">PASSWORD</span><span class="w"> </span><span class="k">FOR</span><span class="w"> </span><span class="s1">'user'</span><span class="o">@</span><span class="s1">'hostname'</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'password'</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Un usuari connectat pot canviar la seua contrasenya ometent <code>FOR</code>:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">SET</span><span class="w"> </span><span class="n">PASSWORD</span><span class="w"> </span><span class="s1">'password'</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<h3 id="15-eliminar-un-usuari-de-mysql">1.5. Eliminar un usuari de MySQL</h3>
+<p>Eliminar un usuari de MySQL és senzill: l’ordre que cal utilitzar és <code>DROP USER</code>, seguida de l’usuari que es vol eliminar:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">DROP</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="n">foo</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<h3 id="16-modificar-usuaris-de-mysql">1.6. Modificar usuaris de MySQL</h3>
+<p>L’ordre <code>ALTER USER</code> permet modificar un usuari de MySQL. La sintaxi és la següent:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="k">user</span><span class="o">@</span><span class="k">host</span><span class="w"> </span><span class="p">[</span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">'password'</span><span class="p">]</span><span class="w"> </span><span class="p">[</span><span class="k">OPTIONS</span><span class="w"> </span><span class="p">...]</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Les opcions més habituals són fer expirar la contrasenya, bloquejar o desbloquejar l’usuari.</p>
+<p>Exemples:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="s1">'alice'</span><span class="o">@</span><span class="s1">'localhost'</span><span class="w"> </span><span class="n">PASSWORD</span><span class="w"> </span><span class="n">EXPIRE</span><span class="p">;</span>
+<span class="k">ALTER</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="s1">'alice'</span><span class="o">@</span><span class="s1">'localhost'</span><span class="w"> </span><span class="n">ACCOUNT</span><span class="w"> </span><span class="k">LOCK</span><span class="p">;</span>
+<span class="k">ALTER</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="s1">'alice'</span><span class="o">@</span><span class="s1">'localhost'</span><span class="w"> </span><span class="n">ACCOUNT</span><span class="w"> </span><span class="n">UNLOCK</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<h2 id="2-permisos">2. Permisos</h2>
+<p>Els permisos són privilegis que s’atorguen a un usuari per a realitzar determinades operacions sobre una base de dades. Aquests privilegis poden ser globals, de base de dades, de taula, de columna o d’execució de procediments.</p>
+<h3 id="21-assignar-privilegis-a-lusuari-amb-grant">2.1. Assignar privilegis a l’usuari amb <code>GRANT</code></h3>
+<p>Quan creem un usuari amb <code>CREATE USER</code>, la creació es fa correctament, però veureu que l’usuari només pot connectar-se i visualitzar certs paràmetres del servidor. Però no pot realitzar cap operació sobre les bases de dades, ja que no té privilegis assignats. Per a assignar privilegis a un usuari, utilitzem l’ordre <code>GRANT</code>. Aquesta ordre permet assignar privilegis a un usuari existent o crear-lo si no existeix.</p>
+<p>La sintaxi i la manera d’usar l’ordre és la següent:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">GRANT</span><span class="w"> </span><span class="n">privilegi</span>
+<span class="k">ON</span><span class="w"> </span><span class="n">tipus_objecte</span>
+<span class="k">TO</span><span class="w"> </span><span class="s1">'usuari'</span><span class="o">@</span><span class="s1">'host'</span>
+<span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">'password'</span>
+<span class="k">WITH</span><span class="w"> </span><span class="n">opcions</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>El <code>tipus_objecte</code> pot ser:</p>
+<ul>
+<li><code>TABLE</code></li>
+<li><code>FUNCTION</code></li>
+<li><code>PROCEDURE</code></li>
+</ul>
+<p>Si no s’indica el tipus d’objecte, s’entén que ens referim a una taula, que és el cas habitual.</p>
+<p>Les <strong>opcions</strong> de l’apartat <code>WITH</code> són vàries, però la que ens interessa és <code>GRANT OPTION</code>, que permet que l’usuari al qual es concedeixen els privilegis puga, al seu torn, concedir-los a altres:</p>
+<p>L’<strong>objecte</strong> al qual s’apliquen els privilegis pot ser:</p>
+<ul>
+<li>Una taula de la base de dades actual. N’indiquem simplement el nom (<code>taula</code>).</li>
+<li>Una taula d’una base de dades concreta. S’indiquen la base de dades i la taula separades per un punt (<code>db.tabla</code>).</li>
+<li>Totes les taules de la base de dades actual. S’indica un asterisc (<code>*</code>).</li>
+<li>Totes les taules d’una base de dades. S’indica el nom de la base de dades seguit d’un punt i un asterisc (<code>nom_db.*</code>).</li>
+<li>Totes les taules de totes les bases de dades. Dos asteriscos separats per un punt (<code>*.*</code>).</li>
+</ul>
+<p>A més, hi ha cinc nivells d’aplicació dels permisos:</p>
+<ul>
+<li><strong>Nivell global:</strong> s’apliquen a totes les bases de dades. Per això s’han d’aplicar obligatòriament a l’objecte <code>*.*</code>. Exemples de privilegis que s’apliquen obligatòriament en aquest nivell són <code>CREATE USER</code> o <code>SHUTDOWN</code>.</li>
+<li><strong>Nivell de bases de dades:</strong> s’apliquen a tots els objectes d’una base de dades. S’han d’aplicar utilitzant l’asterisc en les taules, però amb un nom de base de dades.</li>
+<li><strong>Nivell de taula:</strong> s’apliquen només a una taula.</li>
+<li><strong>Nivell de columna:</strong> s’apliquen a columnes d’una taula.</li>
+<li><strong>Nivell de rutina:</strong> són privilegis que s’apliquen a rutines.</li>
+</ul>
+<p>En l’exemple següent, assignem tots els privilegis possibles a l’usuari <code>foo</code> —si no existeix, es crea— sobre totes les bases de dades i taules, únicament per a connexions des de <code>localhost</code>, i a més li concedim el permís <code>GRANT</code> perquè tinga l’opció d’assignar permisos a altres usuaris:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">GRANT</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="o">*</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">'foo'</span><span class="o">@</span><span class="s1">'localhost'</span><span class="w"> </span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">'mipassword'</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="k">GRANT</span><span class="w"> </span><span class="k">OPTION</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Els privilegis disponibles són els següents:</p>
+<p><code>ALL PRIVILEGES</code>, <code>ALTER</code>, <code>ALTER ROUTINE</code>, <code>CREATE TABLE</code>, <code>CREATE ROUTINE</code>, <code>CREATE TEMPORARY TABLES</code>, <code>CREATE USER</code> —permet utilitzar <code>CREATE USER</code>, <code>DROP USER</code>, <code>RENAME USER</code> i <code>REVOKE ALL PRIVILEGES</code>—, <code>CREATE VIEW</code>, <code>DELETE</code>, <code>DROP</code>, <code>EXECUTE</code>, <code>FILE</code>, <code>INDEX</code>, <code>INSERT</code>, <code>LOCK TABLES</code>, <code>PROCESS</code>, <code>RELOAD</code>, <code>REPLICATION CLIENT</code>, <code>REPLICATION SLAVE</code>, <code>SELECT</code>, <code>SHOW DATABASES</code>, <code>SHOW VIEW</code>, <code>SHUTDOWN</code>, <code>SUPER</code>, <code>UPDATE</code>, <code>USAGE</code>, <code>GRANT OPTION</code>.</p>
+<p>Els privilegis més importants són:</p>
+<ul>
+<li><code>ALL</code>: per a concedir tots els privilegis.</li>
+<li><code>USAGE</code>: sense privilegis; és l’estat que té un usuari que s’acaba de crear amb <code>CREATE USER</code>.</li>
+<li><code>CREATE</code>: permet crear noves taules.</li>
+<li><code>DELETE</code>: permet usar la sentència <code>DELETE</code>.</li>
+<li><code>DROP</code>: permet esborrar taules.</li>
+<li><code>INSERT</code>: permet inserir dades en taules.</li>
+<li><code>UPDATE</code>: permet usar la sentència <code>UPDATE</code>.</li>
+<li><code>ALTER</code>: permet l’ús d’<code>ALTER TABLE</code>.</li>
+<li><code>CREATE USER</code>: permet l’ús de <code>CREATE USER</code>, <code>DROP USER</code>, <code>RENAME USER</code> i <code>REVOKE ALL PRIVILEGES</code>.</li>
+<li><code>CREATE VIEW</code>: permet crear vistes.</li>
+<li><code>INDEX</code>: permet crear i esborrar índexs.</li>
+<li><code>GRANT OPTION</code>: permet donar permisos.</li>
+</ul>
+<p>Per a assignar un <em>wildcard</em> de hosts, utilitzem el caràcter <code>%</code>. És a dir, d’aquesta manera l’usuari pot connectar-se a MySQL des de qualsevol host:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">mysql</span><span class="o">&gt;</span><span class="w"> </span><span class="k">GRANT</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">db1</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">'foo'</span><span class="o">@</span><span class="s1">'%'</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Exemples:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">GRANT</span><span class="w"> </span><span class="k">INSERT</span><span class="p">,</span><span class="k">DELETE</span><span class="p">,</span><span class="k">UPDATE</span><span class="p">,</span><span class="k">SELECT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">almacen</span><span class="p">.</span><span class="n">pedidos</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">'ana'</span><span class="o">@</span><span class="s1">'%'</span><span class="p">;</span>
+<span class="o">#</span><span class="n">Permet</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">la</span><span class="w"> </span><span class="n">usuària</span><span class="w"> </span><span class="s1">'ana'</span><span class="o">@</span><span class="s1">'%'</span><span class="w"> </span><span class="n">permisos</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">modificació</span><span class="p">,</span><span class="w"> </span><span class="n">addició</span><span class="p">,</span><span class="w"> </span><span class="n">esborrat</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="n">consulta</span><span class="w"> </span><span class="n">sobre</span><span class="w"> </span><span class="n">la</span><span class="w"> </span><span class="n">taula</span><span class="w"> </span><span class="n">pedidos</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">la</span><span class="w"> </span><span class="n">base</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">dades</span><span class="w"> </span><span class="n">almacen</span>
+
+<span class="k">GRANT</span><span class="w"> </span><span class="k">INSERT</span><span class="p">,</span><span class="k">DELETE</span><span class="p">,</span><span class="k">UPDATE</span><span class="p">,</span><span class="k">SELECT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">almacen</span><span class="p">.</span><span class="n">pedidos</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">'mario'</span><span class="o">@</span><span class="s1">'%'</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="k">GRANT</span><span class="w"> </span><span class="k">OPTION</span><span class="p">;</span>
+<span class="o">#</span><span class="n">Igual</span><span class="w"> </span><span class="n">que</span><span class="w"> </span><span class="n">l</span><span class="err">’</span><span class="n">anterior</span><span class="w"> </span><span class="n">per</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">l</span><span class="err">’</span><span class="n">usuari</span><span class="w"> </span><span class="n">mario</span><span class="o">@%</span><span class="p">,</span><span class="w"> </span><span class="n">que</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">més</span><span class="w"> </span><span class="n">podrà</span><span class="w"> </span><span class="n">ellmateix</span><span class="w"> </span><span class="n">concedir</span><span class="w"> </span><span class="n">eixos</span><span class="w"> </span><span class="n">permisos</span>
+
+<span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">almacen</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">'felipe'</span><span class="o">@</span><span class="s1">'192.168.1.32'</span><span class="p">;</span>
+<span class="o">#</span><span class="n">A</span><span class="w"> </span><span class="n">l</span><span class="err">’</span><span class="n">usuari</span><span class="w"> </span><span class="n">indicat</span><span class="w"> </span><span class="n">se</span><span class="w"> </span><span class="n">li</span><span class="w"> </span><span class="n">permet</span><span class="w"> </span><span class="n">consultar</span><span class="w"> </span><span class="n">totes</span><span class="w"> </span><span class="n">les</span><span class="w"> </span><span class="n">taules</span><span class="w"> </span><span class="n">d</span><span class="err">’</span><span class="n">almacen</span>
+
+<span class="k">GRANT</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">almacen</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">'clara'</span><span class="o">@</span><span class="s1">'localhost'</span><span class="p">;</span>
+<span class="o">#</span><span class="n">clara</span><span class="w"> </span><span class="n">pot</span><span class="w"> </span><span class="n">fer</span><span class="w"> </span><span class="n">qualsevol</span><span class="w"> </span><span class="n">operació</span><span class="w"> </span><span class="n">sobre</span><span class="w"> </span><span class="n">les</span><span class="w"> </span><span class="n">taules</span><span class="w"> </span><span class="n">d</span><span class="err">’</span><span class="n">almacen</span>
+
+<span class="k">GRANT</span><span class="w"> </span><span class="k">CREATE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">almacen</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">julian</span><span class="w"> </span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">'Caswq1209'</span><span class="p">;</span>
+<span class="o">#</span><span class="n">Crea</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="n">modifica</span><span class="w"> </span><span class="p">(</span><span class="n">si</span><span class="w"> </span><span class="n">existeix</span><span class="p">)</span><span class="w"> </span><span class="n">l</span><span class="err">’</span><span class="n">usuari</span><span class="w"> </span><span class="n">Julian</span><span class="w"> </span><span class="n">amb</span><span class="w"> </span><span class="n">la</span><span class="w"> </span><span class="n">contrasenya</span><span class="w"> </span><span class="n">indicada</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="n">permís</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">creació</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">taules</span><span class="w"> </span><span class="n">en</span><span class="w"> </span><span class="n">la</span><span class="w"> </span><span class="n">base</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">dades</span><span class="w"> </span><span class="n">almacen</span>
+</code></pre></div></td></tr></tbody></table></div>
+<h3 id="22-visualitzar-els-privilegis-dun-usuari-amb-show-grants">2.2. Visualitzar els privilegis d’un usuari amb <code>SHOW GRANTS</code></h3>
+<p>L’ordre <code>SHOW GRANTS</code> serveix per a visualitzar en l’eixida estàndard de la shell de MySQL els privilegis assignats a un usuari:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">mysql</span><span class="o">&gt;</span><span class="w"> </span><span class="k">SHOW</span><span class="w"> </span><span class="n">GRANTS</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="s1">'foo'</span><span class="o">@</span><span class="s1">'localhost'</span><span class="p">;</span>
+<span class="w"> </span><span class="o">+</span><span class="c1">-------------------------------------------------------------------------------+</span>
+<span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Grants</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">foo</span><span class="o">@</span><span class="n">localhost</span><span class="w">                                                      </span><span class="o">|</span>
+<span class="w"> </span><span class="o">+</span><span class="c1">-------------------------------------------------------------------------------+</span>
+<span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="k">GRANT</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="o">*</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">'foo'</span><span class="o">@</span><span class="s1">'localhost'</span><span class="w"> </span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">PASSWORD</span><span class="w"> </span><span class="s1">'...'</span><span class="w"> </span><span class="o">|</span>
+<span class="w"> </span><span class="o">+</span><span class="c1">-------------------------------------------------------------------------------+</span>
+<span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">row</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">set</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="p">.</span><span class="mi">00</span><span class="w"> </span><span class="n">sec</span><span class="p">)</span>
+</code></pre></div></td></tr></tbody></table></div>
+<h3 id="23-eliminar-permisos">2.3. Eliminar permisos</h3>
+<p>Per a eliminar privilegis que prèviament hem assignat a un usuari de MySQL amb l’ordre <code>GRANT</code>, utilitzarem l’ordre <code>REVOKE</code>. La sintaxi seria la següent:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">REVOKE</span><span class="w"> </span><span class="n">privilegis</span><span class="p">,</span><span class="w"> </span><span class="k">GRANT</span><span class="w"> </span><span class="k">OPTION</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">bd</span><span class="p">.</span><span class="n">taules</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="s1">'usuari'</span><span class="o">@</span><span class="s1">'host'</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>L’opció <code>GRANT OPTION</code> només és necessària si l’usuari ha sigut configurat amb el privilegi <code>WITH GRANT OPTION</code>.</p>
+<p>De la mateixa manera que l’assignació de privilegis es fa de forma individual per base de dades, host, taula, etc., a l’hora de revocar és igual:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">mysql</span><span class="o">&gt;</span><span class="w"> </span><span class="k">SHOW</span><span class="w"> </span><span class="n">GRANTS</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="s1">'foo'</span><span class="o">@</span><span class="s1">'localhost'</span><span class="p">;</span>
+<span class="o">+</span><span class="c1">--------------------------------------------------------------------------------+</span>
+<span class="o">|</span><span class="w"> </span><span class="n">Grants</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">foo</span><span class="o">@</span><span class="n">localhost</span><span class="w">                                                       </span><span class="o">|</span>
+<span class="o">+</span><span class="c1">--------------------------------------------------------------------------------+</span>
+<span class="o">|</span><span class="w"> </span><span class="k">GRANT</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="o">*</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">'foo'</span><span class="o">@</span><span class="s1">'localhost'</span><span class="w"> </span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">PASSWORD</span><span class="w"> </span><span class="s1">'*CEE'</span><span class="w"> </span><span class="o">|</span>
+<span class="o">|</span><span class="w"> </span><span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="o">`</span><span class="n">test</span><span class="o">`</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">'foo'</span><span class="o">@</span><span class="s1">'localhost'</span><span class="w">                                  </span><span class="o">|</span>
+<span class="o">+</span><span class="c1">--------------------------------------------------------------------------------+</span>
+<span class="mi">2</span><span class="w"> </span><span class="k">rows</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">set</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="p">.</span><span class="mi">00</span><span class="w"> </span><span class="n">sec</span><span class="p">)</span>
+
+<span class="n">mysql</span><span class="o">&gt;</span><span class="w"> </span><span class="k">SHOW</span><span class="w"> </span><span class="n">GRANTS</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="s1">'foo'</span><span class="o">@</span><span class="s1">'host1'</span><span class="p">;</span>
+<span class="o">+</span><span class="c1">--------------------------------------------------------------------------------+</span>
+<span class="o">|</span><span class="w"> </span><span class="n">Grants</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">foo</span><span class="o">@</span><span class="n">host1</span><span class="w">                                                           </span><span class="o">|</span>
+<span class="o">+</span><span class="c1">--------------------------------------------------------------------------------+</span>
+<span class="o">|</span><span class="w"> </span><span class="k">GRANT</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="o">*</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">'foo'</span><span class="o">@</span><span class="s1">'host1'</span><span class="w"> </span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">PASSWORD</span><span class="w"> </span><span class="s1">'*CEE8707'</span><span class="w"> </span><span class="o">|</span>
+<span class="o">+</span><span class="c1">--------------------------------------------------------------------------------+</span>
+<span class="mi">1</span><span class="w"> </span><span class="k">row</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">set</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="p">.</span><span class="mi">01</span><span class="w"> </span><span class="n">sec</span><span class="p">)</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Una vegada visualitzats els privilegis amb l’ordre <code>SHOW GRANTS</code>, eliminem els que considerem oportuns:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">mysql</span><span class="o">&gt;</span><span class="w"> </span><span class="k">REVOKE</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">test</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="s1">'foo'</span><span class="o">@</span><span class="s1">'localhost'</span><span class="p">;</span>
+<span class="n">Query</span><span class="w"> </span><span class="n">OK</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">rows</span><span class="w"> </span><span class="n">affected</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="p">.</span><span class="mi">01</span><span class="w"> </span><span class="n">sec</span><span class="p">)</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>En el cas de <code>'foo'@'localhost'</code>, veiem que té tots els privilegis per a totes les bases de dades. En lloc d’eliminar completament aquesta entrada de privilegis, podem fer-la més restrictiva; per exemple, mantenint tots els permisos excepte <code>INSERT</code>:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">mysql</span><span class="o">&gt;</span><span class="w"> </span><span class="k">REVOKE</span><span class="w"> </span><span class="k">INSERT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="o">*</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="s1">'foo'</span><span class="o">@</span><span class="s1">'localhost'</span><span class="p">;</span>
+<span class="n">Query</span><span class="w"> </span><span class="n">OK</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">rows</span><span class="w"> </span><span class="n">affected</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="p">.</span><span class="mi">00</span><span class="w"> </span><span class="n">sec</span><span class="p">)</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>I veiem com MySQL elimina automàticament el privilegi <code>INSERT</code> i manté la resta:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">mysql</span><span class="o">&gt;</span><span class="w"> </span><span class="k">SHOW</span><span class="w"> </span><span class="n">GRANTS</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="s1">'foo'</span><span class="o">@</span><span class="s1">'%'</span><span class="p">;</span>
+<span class="n">ERROR</span><span class="w"> </span><span class="mi">1141</span><span class="w"> </span><span class="p">(</span><span class="mi">42000</span><span class="p">):</span><span class="w"> </span><span class="n">There</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">no</span><span class="w"> </span><span class="n">such</span><span class="w"> </span><span class="k">grant</span><span class="w"> </span><span class="k">defined</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="k">user</span><span class="w"> </span><span class="s1">'foo'</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="k">host</span><span class="w"> </span><span class="s1">'%'</span>
+
+<span class="n">mysql</span><span class="o">&gt;</span><span class="w"> </span><span class="k">SHOW</span><span class="w"> </span><span class="n">GRANTS</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="s1">'foo'</span><span class="o">@</span><span class="s1">'localhost'</span><span class="p">;</span>
+<span class="o">+</span><span class="c1">---------------------------------------------------------------------------+</span>
+<span class="o">|</span><span class="w"> </span><span class="n">Grants</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">foo</span><span class="o">@</span><span class="n">localhost</span><span class="w">                                                  </span><span class="o">|</span>
+<span class="o">+</span><span class="c1">---------------------------------------------------------------------------+</span>
+<span class="o">|</span><span class="w"> </span><span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="p">,</span><span class="w"> </span><span class="k">UPDATE</span><span class="p">,</span><span class="w"> </span><span class="k">DELETE</span><span class="p">,</span><span class="w"> </span><span class="k">CREATE</span><span class="p">,</span><span class="w"> </span><span class="k">DROP</span><span class="p">,</span><span class="w"> </span><span class="n">RELOAD</span><span class="p">,</span><span class="w"> </span><span class="n">SHUTDOWN</span><span class="p">,</span><span class="w"> </span><span class="n">PROCESS</span><span class="p">,</span>
+<span class="w"> </span><span class="n">FILE</span><span class="p">,</span><span class="w"> </span><span class="k">REFERENCES</span><span class="p">,</span><span class="w"> </span><span class="k">INDEX</span><span class="p">,</span><span class="w"> </span><span class="k">ALTER</span><span class="p">,</span><span class="w"> </span><span class="k">SHOW</span><span class="w"> </span><span class="n">DATABASES</span><span class="p">,</span><span class="w"> </span><span class="n">SUPER</span><span class="p">,</span><span class="w"> </span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TEMPORARY</span><span class="w"> </span><span class="n">TABLES</span><span class="p">,</span><span class="w"> </span><span class="k">LOCK</span><span class="w"> </span><span class="n">TABLES</span><span class="p">,</span><span class="w"> </span><span class="k">EXECUTE</span><span class="p">,</span><span class="w"> </span><span class="n">REPLICATION</span><span class="w"> </span><span class="n">SLAVE</span><span class="p">,</span><span class="w"> </span>
+<span class="n">REPLICATION</span><span class="w"> </span><span class="n">CLIENT</span><span class="p">,</span><span class="w"> </span><span class="k">CREATE</span><span class="w"> </span><span class="k">VIEW</span><span class="p">,</span><span class="w"> </span><span class="k">SHOW</span><span class="w"> </span><span class="k">VIEW</span><span class="p">,</span><span class="w"> </span><span class="k">CREATE</span><span class="w"> </span><span class="k">ROUTINE</span><span class="p">,</span><span class="w"> </span><span class="k">ALTER</span><span class="w"> </span><span class="k">ROUTINE</span><span class="p">,</span>
+<span class="w"> </span><span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="p">,</span><span class="w"> </span><span class="n">EVENT</span><span class="p">,</span><span class="w"> </span><span class="k">TRIGGER</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="o">*</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">'foo'</span><span class="o">@</span><span class="s1">'localhost'</span><span class="w"> </span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">PASSWORD</span>
+<span class="s1">'*CEE870801502ACAD44FA46CA2CA4F58C2B721A67'</span><span class="w"> </span><span class="o">|</span>
+<span class="o">+</span><span class="c1">---------------------------------------------------------------------------+</span>
+<span class="mi">1</span><span class="w"> </span><span class="k">row</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">set</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="p">.</span><span class="mi">01</span><span class="w"> </span><span class="n">sec</span><span class="p">)</span>
+</code></pre></div></td></tr></tbody></table></div>
+<h3 id="24-flush-privileges">2.4. <code>FLUSH PRIVILEGES</code></h3>
+<p>L’ordre <code>FLUSH PRIVILEGES</code> serveix per a recarregar la taula de privilegis, però només és necessari quan es manipulen directament les taules de privilegis executant <code>INSERT</code>, <code>DELETE</code>, etc., en lloc d’usar les ordres <code>GRANT</code> i <code>REVOKE</code>:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">mysql</span><span class="o">&gt;</span><span class="w"> </span><span class="n">FLUSH</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="p">;</span>
+<span class="n">Query</span><span class="w"> </span><span class="n">OK</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">rows</span><span class="w"> </span><span class="n">affected</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="p">.</span><span class="mi">01</span><span class="w"> </span><span class="n">sec</span><span class="p">)</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>És a dir, en la majoria dels casos no cal executar aquest ordre, ja que les ordres <code>GRANT</code> i <code>REVOKE</code> recarreguen automàticament la taula de privilegis.</p>
+<h3 id="25-exercicis-dusuaris-i-permisos">2.5. Exercicis d'usuaris i permisos</h3>
+<ol>
+<li>Crea una base de dades anomenada <code>empresa</code> i una taula anomenada <code>empleats</code> amb els camps següents: <code>id</code>, <code>nom</code>, <code>cognom</code>, <code>dni</code>, <code>data_naixement</code> i <code>salari</code>. Crea una altra taula anomenada <code>departaments</code> amb els camps següents: <code>id</code>, <code>nom_departament</code> i <code>localitat</code>. </li>
+<li>Crea un usuari anomenat <code>empresa</code> amb la contrasenya <code>empresa123</code> i assigna-li tots els privilegis sobre la base de dades <code>empresa</code>, amb permisos per a que puga concedir privilegis a altres usuaris.</li>
+<li>Crea un usuari anomenat <code>empleat</code> amb la contrasenya <code>empleat123</code> i assigna-li només permisos de consulta sobre la taula <code>empleats</code>.</li>
+<li>Crea un usuari anomenat <code>supervisor</code> amb la contrasenya <code>supervisor123</code> i assigna-li permisos de consulta, inserció i modificació sobre la taula <code>empleats</code>, però sense permisos d’esborrat.</li>
+<li>Crea un usuari anomenat <code>departament</code> amb la contrasenya <code>departament123</code> i assigna-li permisos de consulta, inserció, modificació i esborrat sobre la taula <code>departaments</code>.</li>
+<li>Canvia la contrasenya de l’usuari <code>empleat</code> a <code>nouempleat123</code>.</li>
+<li>Canvia el nom de l’usuari <code>departament</code> a <code>dept</code>.</li>
+<li>Mostra tots els usuaris.</li>
+<li>Mostra els privilegis de l’usuari <code>empresa</code>.</li>
+<li>Elimina el privilegi d'esborrat de l’usuari <code>dept</code> sobre la taula <code>departaments</code>.</li>
+<li>Elimina l'usuari supervisor.</li>
+</ol>
+<h2 id="3-copies-de-seguretat">3. Còpies de seguretat</h2>
+<p>En aquest apartat veurem com realitzar còpies de seguretat d’una base de dades, així com importar i exportar dades.</p>
+<h3 id="31creacio-de-copies-de-seguretat-amb-mysqldump">3.1.Creació de còpies de seguretat amb <code>mysqldump</code></h3>
+<p>Per a realitzar còpies de seguretat d’una base de dades, MySQL proporciona l’eina <code>mysqldump</code>, que permet exportar les dades i l’esquema d’una base de dades a un fitxer de text. Aquest fitxer pot ser utilitzat posteriorment per restaurar la base de dades.</p>
+<p>La sintaxi bàsica per a fer una còpia de seguretat d’una base de dades és la següent:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>mysqldump<span class="w"> </span>-u<span class="w"> </span>usuari<span class="w"> </span>-p<span class="w"> </span>nom_base_de_dades<span class="w"> </span>&gt;<span class="w"> </span>fitxer_de_copia.sql
+</code></pre></div></td></tr></tbody></table></div>
+<p>Amb l'opció <code>--help</code> podem veure totes les opcions disponibles per a l’eina <code>mysqldump</code>.</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>mysqldump<span class="w"> </span>--help
+</code></pre></div></td></tr></tbody></table></div>
+<p>Si volem afegir la sentència <code>CREATE DATABASE</code> al fitxer de còpia de seguretat, podem utilitzar l’opció <code>--databases</code>:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>mysqldump<span class="w"> </span>-u<span class="w"> </span>usuari<span class="w"> </span>-p<span class="w"> </span>--databases<span class="w"> </span>nom_base_de_dades<span class="w"> </span>&gt;<span class="w"> </span>fitxer_de_copia.sql
+</code></pre></div></td></tr></tbody></table></div>
+<p>Si volem copiar només algunes taules d’una base de dades, podem especificar els noms de les taules després del nom de la base de dades:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>mysqldump<span class="w"> </span>-u<span class="w"> </span>usuari<span class="w"> </span>-p<span class="w"> </span>nom_base_de_dades<span class="w"> </span>taula1<span class="w"> </span>taula2<span class="w"> </span>&gt;<span class="w"> </span>fitxer_de_copia.sql
+</code></pre></div></td></tr></tbody></table></div>
+<p>Per a copiar totes les bases de dades, podem utilitzar l’opció <code>--all-databases</code>:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>mysqldump<span class="w"> </span>-u<span class="w"> </span>usuari<span class="w"> </span>-p<span class="w"> </span>--all-databases<span class="w"> </span>&gt;<span class="w"> </span>fitxer_de_copia.sql
+</code></pre></div></td></tr></tbody></table></div>
+<h3 id="32-restauracio-de-copies-de-seguretat-amb-mysql">3.2. Restauració de còpies de seguretat amb <code>mysql</code></h3>
+<p>Per a restaurar una còpia de seguretat, podem utilitzar l’eina <code>mysql</code>:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>mysql<span class="w"> </span>-u<span class="w"> </span>usuari<span class="w"> </span>-p<span class="w"> </span>nom_base_de_dades<span class="w"> </span>&lt;<span class="w"> </span>fitxer_de_copia.sql
+</code></pre></div></td></tr></tbody></table></div>
+<p>Hem d'examinar el fitxer de còpia de seguretat abans d’executar-lo, ja que si si no conté la instrucció <code>CREATE DATABASE</code>, haurem de crear la base de dades manualment abans de restaurar-la.</p>
+<h3 id="33-creacio-i-restauracio-de-copies-de-seguretat-amb-contenidors-docker">3.3 Creació i restauració de còpies de seguretat amb contenidors Docker</h3>
+<p>Per a crear i restaurar còpies de seguretat amb contenidors Docker, podem utilitzar les següents comandes:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Crear una còpia de seguretat</span>
+docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-i<span class="w"> </span>mysql_container<span class="w"> </span>mysqldump<span class="w"> </span>-u<span class="w"> </span>usuari<span class="w"> </span>-p<span class="w"> </span>nom_base_de_dades<span class="w"> </span>&gt;<span class="w"> </span>fitxer_de_copia.sql
+
+<span class="c1"># Restaurar una còpia de seguretat</span>
+docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-i<span class="w"> </span>mysql_container<span class="w"> </span>mysql<span class="w"> </span>-u<span class="w"> </span>usuari<span class="w"> </span>-p<span class="w"> </span>nom_base_de_dades<span class="w"> </span>&lt;<span class="w"> </span>fitxer_de_copia.sql
+</code></pre></div></td></tr></tbody></table></div>
+<p>Si en el nostre script tenim la instrucció <code>CREATE DATABASE</code>, no cal indicar el nom de la base de dades.</p>
+<h3 id="34-exercicis">3.4. Exercicis</h3>
+<ol>
+<li>Crea una còpia de la base de dades <code>cultius</code> i desa-la en un fitxer anomenat <code>cultius_backup.sql</code>.</li>
+<li>Restaura la còpia de seguretat <code>cultius_backup.sql</code> en una base de dades anomenada <code>cultius_v2</code>.</li>
+</ol>
+<h2 id="referencies">Referències</h2>
+<ul>
+<li><a href="https://dev.mysql.com/doc/refman/9.7/en/account-management-statements.html">Usuaris i permisos</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/9.7/en/mysqldump.html">Còpies de seguretat</a></li>
+</ul>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.instant", "navigation.expand", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a264c092.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.4e0fa4ba.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

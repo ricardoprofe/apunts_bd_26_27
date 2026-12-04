@@ -11,6 +11,8 @@
         <link rel="prev" href="../UD3.3/">
       
       
+        <link rel="next" href="../UD3.5/">
+      
       
       <link rel="icon" href="../../assets/images/favicon.png">
       <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.4.0">
@@ -590,8 +592,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-exemple-practic" class="md-nav__link">
-    2. Exemple pràctic
+  <a href="#3-eliminar-una-taula" class="md-nav__link">
+    3. Eliminar una taula
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-exemple-practic" class="md-nav__link">
+    3. Exemple pràctic
   </a>
   
 </li>
@@ -607,6 +616,46 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3.5/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 3.5. Índexs
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3.6/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 3.6. Seguretat
+  </span>
+  
+
+      </a>
     </li>
   
 
@@ -701,8 +750,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-exemple-practic" class="md-nav__link">
-    2. Exemple pràctic
+  <a href="#3-eliminar-una-taula" class="md-nav__link">
+    3. Eliminar una taula
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-exemple-practic" class="md-nav__link">
+    3. Exemple pràctic
   </a>
   
 </li>
@@ -886,7 +942,20 @@
 <p class="admonition-title">IMPORTANT</p>
 <p>Abans de modificar taules amb dades, és recomanable fer una còpia de seguretat de la base de dades. Algunes modificacions poden provocar la pèrdua de dades si no es realitzen correctament.</p>
 </div>
-<h2 id="2-exemple-practic">2. Exemple pràctic</h2>
+<h2 id="3-eliminar-una-taula">3. Eliminar una taula</h2>
+<p>Per eliminar una taula, utilitzem la sentència <strong>DROP TABLE</strong>:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">DROP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">nom_taula</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>També podem eliminar diverses taules alhora, separant els noms de les taules amb comes:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">DROP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">nom_taula1</span><span class="p">,</span><span class="w"> </span><span class="n">nom_taula2</span><span class="p">,</span><span class="w"> </span><span class="n">nom_taula3</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Si volem eliminar una taula només si existeix, podem utilitzar l'opció <strong>IF EXISTS</strong>:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">DROP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">nom_taula</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Si el que volem és eliminar el contingut d'una taula sense eliminar la taula en si, podem utilitzar la sentència <strong>TRUNCATE TABLE</strong>:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">TRUNCATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">nom_taula</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<h2 id="3-exemple-practic">3. Exemple pràctic</h2>
 <p>Per a fer un exemple pràctic de modificació de taules, crearem una nova BD amb un parell de taules. Crea la base de dades de nom <strong>empresa</strong> amb les taules següents:</p>
 <ul>
 <li>
