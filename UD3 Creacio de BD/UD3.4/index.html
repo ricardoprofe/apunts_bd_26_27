@@ -1014,7 +1014,7 @@
 <li>Fes que el camp <code>num</code> de la taula <code>empleat</code> siga la clau principal.</li>
 <li>Afegeix una nova columna anomenada <code>salari</code> a la taula <code>empleat</code>, de tipus DECIMAL(10,2) i amb la condició de no poder tindre valors nuls.</li>
 <li>Incorpora la condició de que la columna <code>departament</code> de la taula <code>empleat</code> es clau aliena respecte a la taula <code>departament</code> (camp <code>codi</code>). Fes que quan s’esborre un departament, també s’esborren els empleats associats a eixe departament.</li>
-<li>Fes que la columna <code>cap</code> de la taula <code>empleat</code> siga clau aliena, referenciant a la seua pròpia taula.</li>
+<li>Fes que la columna <code>cap</code> de la taula <code>empleat</code> siga clau aliena, referenciant a la seua pròpia taula. Fes que quan es modifique el camp <code>num</code> d’un empleat, es modifiquen també el camp <code>cap</code> dels empleats que depenen d’ell.</li>
 <li>Intenta eliminar la columna <code>cap</code> de la taula <code>empleat</code>.</li>
 <li>Elimina la condició de que la columna <code>codi</code> de <code>departament</code> es clau primària.</li>
 </ol>

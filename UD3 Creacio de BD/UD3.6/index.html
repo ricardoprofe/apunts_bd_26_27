@@ -1217,15 +1217,16 @@
 <h3 id="25-exercicis-dusuaris-i-permisos">2.5. Exercicis d'usuaris i permisos</h3>
 <ol>
 <li>Crea una base de dades anomenada <code>empresa</code> i una taula anomenada <code>empleats</code> amb els camps següents: <code>id</code>, <code>nom</code>, <code>cognom</code>, <code>dni</code>, <code>data_naixement</code> i <code>salari</code>. Crea una altra taula anomenada <code>departaments</code> amb els camps següents: <code>id</code>, <code>nom_departament</code> i <code>localitat</code>. </li>
-<li>Crea un usuari anomenat <code>empresa</code> amb la contrasenya <code>empresa123</code> i assigna-li tots els privilegis sobre la base de dades <code>empresa</code>, amb permisos per a que puga concedir privilegis a altres usuaris.</li>
-<li>Crea un usuari anomenat <code>empleat</code> amb la contrasenya <code>empleat123</code> i assigna-li només permisos de consulta sobre la taula <code>empleats</code>.</li>
-<li>Crea un usuari anomenat <code>supervisor</code> amb la contrasenya <code>supervisor123</code> i assigna-li permisos de consulta, inserció i modificació sobre la taula <code>empleats</code>, però sense permisos d’esborrat.</li>
-<li>Crea un usuari anomenat <code>departament</code> amb la contrasenya <code>departament123</code> i assigna-li permisos de consulta, inserció, modificació i esborrat sobre la taula <code>departaments</code>.</li>
+<li>Crea un usuari anomenat <code>empresa</code> amb la contrasenya <code>empresa123</code> i assigna-li tots els privilegis sobre la base de dades <code>empresa</code>, amb permisos per a que puga concedir privilegis a altres usuaris. L'usuari podrà accedir des de qualsevol host.</li>
+<li>Crea un usuari anomenat <code>empleat</code> amb la contrasenya <code>empleat123</code> i assigna-li només permisos de consulta sobre la taula <code>empleats</code>. L'usuari podrà accedir només des del host local.</li>
+<li>Crea un usuari anomenat <code>supervisor</code> amb la contrasenya <code>supervisor123</code> i assigna-li permisos de consulta, inserció i modificació sobre la taula <code>empleats</code>, però sense permisos d’esborrat. L'usuari podrà accedir només des del host 192.1.1.100.</li>
+<li>Crea un usuari anomenat <code>departament</code> amb la contrasenya <code>departament123</code> i assigna-li permisos de consulta, inserció, modificació i esborrat sobre la taula <code>departaments</code>. L'usuari podrà accedir només des del host local.</li>
 <li>Canvia la contrasenya de l’usuari <code>empleat</code> a <code>nouempleat123</code>.</li>
 <li>Canvia el nom de l’usuari <code>departament</code> a <code>dept</code>.</li>
 <li>Mostra tots els usuaris.</li>
 <li>Mostra els privilegis de l’usuari <code>empresa</code>.</li>
 <li>Elimina el privilegi d'esborrat de l’usuari <code>dept</code> sobre la taula <code>departaments</code>.</li>
+<li>Elimina tots els privilegis de l’usuari <code>supervisor</code> sobre la taula <code>empleats</code>.</li>
 <li>Elimina l'usuari supervisor.</li>
 </ol>
 <h2 id="3-copies-de-seguretat">3. Còpies de seguretat</h2>
