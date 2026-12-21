@@ -11,6 +11,8 @@
         <link rel="prev" href="../UD4.1/">
       
       
+        <link rel="next" href="../UD4.3/">
+      
       
       <link rel="icon" href="../../assets/images/favicon.png">
       <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.4.0">
@@ -714,6 +716,46 @@
 
               
             
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD4.3/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 4.3. Modificació de dades
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD4.4/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 4.4. Transaccions
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -839,18 +881,18 @@
 <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">empleat</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
 </code></pre></div></td></tr></tbody></table></div>
 <p>Aquesta consulta recuperarà un empleat o cap (si no existeix cap empleat amb aquest número).</p>
-<p>Si la condició fa que es recuperen més d'un registre, la consulta retornarà tots els registres que compleixen la condició. Per exemple, si volem recuperar tots els empleats amb un salari superior a 2000, podem fer:</p>
+<p>Si la condició fa que es recuperen més d'un registre, la consulta retornarà tots els registres que compleixen la condició. Per exemple, si volem recuperar tots els empleats amb un sou superior a 2000, podem fer:</p>
 <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">empleat</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">sou</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">2000</span><span class="p">;</span>
 </code></pre></div></td></tr></tbody></table></div>
-<p>Podem usar <code>AND</code>, <code>OR</code> i <code>NOT</code> per a combinar condicions. Per exemple, si volem recuperar tots els empleats amb un salari superior a 2000 i que treballen en el departament 10, podem fer:</p>
+<p>Podem usar <code>AND</code>, <code>OR</code> i <code>NOT</code> per a combinar condicions. Per exemple, si volem recuperar tots els empleats amb un salari superior o igual a 2000 i que treballen en el departament 1, podem fer:</p>
 <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">empleat</span>
 <span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">sou</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">2000</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">departament</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 </code></pre></div></td></tr></tbody></table></div>
-<p>Si volem recuperar tots els empleats que cobren més de 2000 o menys de 1500, podem fer:</p>
+<p>Si volem recuperar tots els empleats que cobren més de 2100 o menys de 1500, podem fer:</p>
 <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">empleat</span>
-<span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">sou</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">2100</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="n">sou</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">2000</span><span class="p">;</span>
+<span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">sou</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">2100</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="n">sou</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">1500</span><span class="p">;</span>
 </code></pre></div></td></tr></tbody></table></div>
 <p>Si volem recuperar tots els empleats que no treballen en el departament 1, podem fer:</p>
 <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>

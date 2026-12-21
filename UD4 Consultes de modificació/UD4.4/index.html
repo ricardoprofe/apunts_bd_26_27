@@ -1,0 +1,1198 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <meta name="author" content="Ricardo Sánchez">
+      
+      
+      
+        <link rel="prev" href="../UD4.3/">
+      
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.4.0">
+    
+    
+      
+        <title>Unitat 4.4. Transaccions - Bases de Dades - 1DAM</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.9f615399.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.649f08f9.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Noto Sans";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/my.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="amber">
+  
+    
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#unitat-44-transaccions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Bases de Dades - 1DAM" class="md-header__button md-logo" aria-label="Bases de Dades - 1DAM" data-md-component="logo">
+      
+  <img src="../../stylesheets/logo_me_blanc.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Bases de Dades - 1DAM
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Unitat 4.4. Transaccions
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Bases de Dades - 1DAM" class="md-nav__button md-logo" aria-label="Bases de Dades - 1DAM" data-md-component="logo">
+      
+  <img src="../../stylesheets/logo_me_blanc.png" alt="logo">
+
+    </a>
+    Bases de Dades - 1DAM
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bases de Dades - 1DAM
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2">
+        
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    U01 Introducció a les Bases de Dades
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            U01 Introducció a les Bases de Dades
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../U01%20Introducci%C3%B3%20a%20les%20Bases%20de%20Dades/UD1/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 01. Introducció a les Bases de Dades.
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3">
+        
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    U02 Modelatge de Bases de Dades
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            U02 Modelatge de Bases de Dades
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../U02%20Modelatge%20de%20Bases%20de%20Dades/UD2.1/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 2.1. Model Entitat-Relació (E-R)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../U02%20Modelatge%20de%20Bases%20de%20Dades/UD2.2/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 2.2. Model Entitat-Relació Extès (EER)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../U02%20Modelatge%20de%20Bases%20de%20Dades/UD2.3/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 2.3. Disseny de bases de dades, el model relacional
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../U02%20Modelatge%20de%20Bases%20de%20Dades/UD2.4/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 2.4. Diagrama de Martin
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../U02%20Modelatge%20de%20Bases%20de%20Dades/UD2.5/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 2.5. Normalització de bases de dades
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4">
+        
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    UD3 Creacio de BD
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD3 Creacio de BD
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD3%20Creacio%20de%20BD/UD3.1/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 3.1. Instal·lació de MySQL
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD3%20Creacio%20de%20BD/UD3.2/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 3.2. Creació de BD
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD3%20Creacio%20de%20BD/UD3.3/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 3.3. Creació de taules
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD3%20Creacio%20de%20BD/UD3.4/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 3.4. Modificació de taules
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD3%20Creacio%20de%20BD/UD3.5/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 3.5. Índexs
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD3%20Creacio%20de%20BD/UD3.6/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 3.6. Seguretat
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked="">
+        
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    UD4 Consultes de modificació
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            UD4 Consultes de modificació
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD4.1/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 4.1. Inserció de dades
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD4.2/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 4.2. Seleccions bàsiques
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD4.3/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 4.3. Modificació de dades
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Unitat 4.4. Transaccions
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 4.4. Transaccions
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#1-sintaxi-de-les-transaccions" class="md-nav__link">
+    1. Sintaxi de les transaccions
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-save-points" class="md-nav__link">
+    2. Save points
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-utilitats-de-les-transaccions" class="md-nav__link">
+    3. Utilitats de les transaccions
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Utilitats de les transaccions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-prevencio-derrors" class="md-nav__link">
+    3.1. Prevenció d'errors
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-aillament-de-les-transaccions" class="md-nav__link">
+    3.2. Aïllament de les transaccions
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-desfer-canvis" class="md-nav__link">
+    3.3. Desfer canvis
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercicis" class="md-nav__link">
+    Exercicis
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercicis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#empresa" class="md-nav__link">
+    Empresa
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencies" class="md-nav__link">
+    Referències
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#1-sintaxi-de-les-transaccions" class="md-nav__link">
+    1. Sintaxi de les transaccions
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-save-points" class="md-nav__link">
+    2. Save points
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-utilitats-de-les-transaccions" class="md-nav__link">
+    3. Utilitats de les transaccions
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Utilitats de les transaccions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-prevencio-derrors" class="md-nav__link">
+    3.1. Prevenció d'errors
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-aillament-de-les-transaccions" class="md-nav__link">
+    3.2. Aïllament de les transaccions
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-desfer-canvis" class="md-nav__link">
+    3.3. Desfer canvis
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercicis" class="md-nav__link">
+    Exercicis
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercicis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#empresa" class="md-nav__link">
+    Empresa
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencies" class="md-nav__link">
+    Referències
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="unitat-44-transaccions">Unitat 4.4. Transaccions</h1>
+<p>Les transaccions són un concepte fonamental de tots els sistemes de base de dades. Una transacció és un <strong>conjunt de sentències <code>INSERT</code>, <code>UPDATE</code> i/o <code>DELETE</code> que constitueixen una operació única</strong>. És a dir: podrem fer que s’executen totes les sentències de la transacció o cap.</p>
+<div class="admonition info">
+<p class="admonition-title">Nota</p>
+<p>Les transaccions no funcionen en el motor MyISAM de MySQL. Cal usar InnoDB.</p>
+</div>
+<h2 id="1-sintaxi-de-les-transaccions">1. Sintaxi de les transaccions</h2>
+<p>Les sentències que volem que formen part d’una transacció han de començar amb el comandament <code>START TRANSACTION</code> i acabar amb COMMIT (per a que es facen efectives les sentències) o <code>ROLLBACK</code> (per a anul·lar les sentències de la transacció):</p>
+<p>Operació confirmada:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">START</span><span class="w"> </span><span class="k">TRANSACTION</span><span class="p">;</span>
+<span class="c1">-- Sentència 1</span>
+<span class="c1">-- Sentència 2</span>
+<span class="c1">-- Sentència 3</span>
+<span class="k">COMMIT</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Operació anul·lada:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">START</span><span class="w"> </span><span class="k">TRANSACTION</span><span class="p">;</span>
+<span class="c1">-- Sentència 1</span>
+<span class="c1">-- Sentència 2</span>
+<span class="c1">-- Sentència 3</span>
+<span class="k">ROLLBACK</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p><code>BEGIN</code> és un alias de <code>START TRANSACTION</code>, així que podem utilitzar-lo en compte de <code>START TRANSACTION</code>:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">BEGIN</span><span class="p">;</span>
+<span class="c1">-- Sentència 1</span>
+<span class="c1">-- Sentència 2</span>
+<span class="c1">-- Sentència 3</span>
+<span class="k">COMMIT</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<h2 id="2-save-points">2. Save points</h2>
+<p>És possible controlar les accions en una transacció d'una manera més detallada. És a dir, en compte de descartar tota la transacció, podem descartar només part de la transacció.</p>
+<p>Això es fa amb els <strong><code>SAVEPOINTS</code></strong>.</p>
+<p>Els savepoints són punts de control dins d'una transacció. Podem crear un savepoint amb la sentència <code>SAVEPOINT nom_savepoint</code>. Si volem desfer les accions fins a un savepoint, podem utilitzar la sentència <code>ROLLBACK TO SAVEPOINT nom_savepoint</code>.</p>
+<p>Exemple:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">START</span><span class="w"> </span><span class="k">TRANSACTION</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">comptes</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">100</span><span class="p">.</span><span class="mi">00</span>
+<span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">nom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Alícia'</span><span class="p">;</span>
+<span class="n">SAVEPOINT</span><span class="w"> </span><span class="n">s1</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">comptes</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">100</span><span class="p">.</span><span class="mi">00</span>
+<span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">nom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Bernat'</span><span class="p">;</span>
+<span class="k">ROLLBACK</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">SAVEPOINT</span><span class="w"> </span><span class="n">s1</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">comptes</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">100</span><span class="p">.</span><span class="mi">00</span>
+<span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">nom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Maria'</span><span class="p">;</span>
+<span class="k">COMMIT</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>En aquest exemple restem saldo a Alícia, després afegim saldo a Bernat, però després fem un rollback fins al savepoint s1, així que l'actualització de Bernat es desfa. Finalment afegim saldo a Maria i fem commit, així que només s'aplica l'actualització d'Alícia i Maria.</p>
+<p>Podem retrocedir a un savepoint sempre que vullguem:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">START</span><span class="w"> </span><span class="k">TRANSACTION</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Acció</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Acció</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">    </span><span class="n">SAVEPOINT</span><span class="w"> </span><span class="n">s1</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Acció</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Acció</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="w">    </span><span class="k">ROLLBACK</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">s1</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Acció</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="w">    </span><span class="k">ROLLBACK</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">s1</span><span class="p">;</span>
+<span class="k">COMMIT</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>També podem crear diversos savepoints dins d'una transacció i fer rollback a qualsevol d'ells. Ara bé, si fem rollback a un savepoint, tots els savepoints creats després d'aquest savepoint desapareixen:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">START</span><span class="w"> </span><span class="k">TRANSACTION</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Acció</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Acció</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">    </span><span class="n">SAVEPOINT</span><span class="w"> </span><span class="n">segur1</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Acció</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Acció</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="w">    </span><span class="n">SAVEPOINT</span><span class="w"> </span><span class="n">segur2</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Acció</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="w">    </span><span class="k">ROLLBACK</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">segur2</span>
+<span class="w">    </span><span class="n">Acció</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span>
+<span class="w">    </span><span class="k">ROLLBACK</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">segur1</span><span class="p">;</span><span class="w"> </span><span class="c1">-- Ací s’esborrarà el SAVEPOINT segur2</span>
+<span class="k">COMMIT</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<h2 id="3-utilitats-de-les-transaccions">3. Utilitats de les transaccions</h2>
+<h3 id="31-prevencio-derrors">3.1. Prevenció d'errors</h3>
+<p>Si ocorre algun error durant la transacció, podem anul·lar la transacció i així cap dels passos no afectarà la base de dades (es desfan les accions realitzades).</p>
+<p>Pensem en una base de dades d’un banc que conté saldos dels comptes dels clients. Volem enregistrar un pagament de 100 € des del compte d’Alícia fins al compte de Pep:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">UPDATE</span><span class="w"> </span><span class="n">comptes</span><span class="w"> </span>
+<span class="w">    </span><span class="k">SET</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">        </span><span class="k">WHERE</span><span class="w"> </span><span class="n">nom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Alícia'</span><span class="p">;</span>
+
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">comptes</span>
+<span class="w">    </span><span class="k">SET</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">        </span><span class="k">WHERE</span><span class="w"> </span><span class="n">nom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Pep'</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Si entre les dues sentències hi ha un error (per exemple, el compte de Pep no existeix), la primera sentència s’haurà executat i Alícia haurà perdut 100 €, però Pep no haurà rebut res. Això és un problema.</p>
+<p>Amb transaccions, podem assegurar-nos que si hi ha un error, cap dels dos comptes es veurà afectat:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">START</span><span class="w"> </span><span class="k">TRANSACTION</span><span class="p">;</span>
+
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">comptes</span>
+<span class="w">    </span><span class="k">SET</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">nom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Alícia'</span><span class="p">;</span>
+
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">comptes</span>
+<span class="w">    </span><span class="k">SET</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">nom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Pep'</span><span class="p">;</span>
+
+<span class="k">COMMIT</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Si després del 1r UPDATE es perdera la connexió amb la BD, no es faria el 2n UPDATE però tampoc el COMMIT.</p>
+<h3 id="32-aillament-de-les-transaccions">3.2. Aïllament de les transaccions</h3>
+<p>L'aïllament de les transaccions és un dels principis fonamentals de les transaccions en una base de dades. Això garanteix que les operacions d'una transacció no afectin les operacions d'altres transaccions que s'executen alhora.</p>
+<p>En l'exemple anterior, si hi ha una consulta que mostre la suma de tots els saldos i s'executa entre les dues sentències de la transacció, podria mostrar un resultat incorrecte, ja que Alícia ha perdut 100 € però Pep encara no els ha rebut.</p>
+<p>Utilitzant una transacció, podem assegurar-nos que la consulta només veurà els saldos abans o després de la transacció, però no enmig.</p>
+<h3 id="33-desfer-canvis">3.3. Desfer canvis</h3>
+<p>Si durant l’execució de la transacció decidim que no volem acabar-la (potser ens adonem que el saldo d’Alícia es feia negatiu), podem executar l’ordre ROLLBACK en compte de COMMIT. Això farà que s’anul·le l’efecte de les actualitzacions de la transacció que estaven fetes:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">START</span><span class="w"> </span><span class="k">TRANSACTION</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">comptes</span>
+<span class="w">    </span><span class="k">SET</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">        </span><span class="k">WHERE</span><span class="w"> </span><span class="n">nom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Alícia'</span><span class="p">;</span>
+<span class="c1">-- Ací ens adonem que el compte d’Alícia és negatiu.</span>
+<span class="c1">-- Per tant, volem anul·lar l’update anterior, i farem el ROLLBACK </span>
+<span class="k">ROLLBACK</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>El mateix ho podem fer amb els savepoints, si volem desfer només part de la transacció.</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">START</span><span class="w"> </span><span class="k">TRANSACTION</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">comptes</span>
+<span class="w">    </span><span class="k">SET</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">        </span><span class="k">WHERE</span><span class="w"> </span><span class="n">nom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Alícia'</span><span class="p">;</span>
+<span class="n">SAVEPOINT</span><span class="w"> </span><span class="n">s1</span><span class="p">;</span>
+
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">comptes</span>
+<span class="w">    </span><span class="k">SET</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">        </span><span class="k">WHERE</span><span class="w"> </span><span class="n">nom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Pep'</span><span class="p">;</span>
+<span class="k">ROLLBACK</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">s1</span><span class="p">;</span>
+
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">comptes</span>
+<span class="w">    </span><span class="k">SET</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">        </span><span class="k">WHERE</span><span class="w"> </span><span class="n">nom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Maria'</span><span class="p">;</span>
+<span class="k">COMMIT</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<h2 id="exercicis">Exercicis</h2>
+<h3 id="empresa">Empresa</h3>
+<p>Usa la base de dades <code>empresa</code> i les dades creades als exercicis de l'apartat 4.1.</p>
+<ol>
+<li>
+<p>Dins d'una transacció, insereix en dues sentències independents dos nous empleats al departament d'Administració:</p>
+<ul>
+<li><code>Marta</code>, sou <code>1950.00</code>, comissió <code>80</code></li>
+<li><code>Jordi</code>, sou <code>2050.00</code>, comissió <code>110</code></li>
+</ul>
+<p>Confirma la transacció amb <code>COMMIT</code>.</p>
+</li>
+<li>
+<p>Dins d'una única transacció, insereix un departament anomenat <code>Qualitat</code> amb email <code>qualitat@empresa.com</code> i, a continuació, afegeix-hi l'empleada <code>Alba</code>, amb sou <code>2250.00</code> i comissió <code>150</code>. Utilitza el codi generat automàticament per al departament i confirma la transacció amb <code>COMMIT</code>.</p>
+</li>
+<li>
+<p>Dins d'una transacció, augmenta un 5 % el sou de tots els empleats del departament d'Administració i assigna una comissió de 100 als empleats d'eixe departament que tenen una comissió inferior a 100. Confirma els canvis amb <code>COMMIT</code>.</p>
+</li>
+<li>
+<p>Dins d'una transacció, insereix un empleat anomenat <code>Clara</code> amb sou <code>2100.00</code>, comissió <code>140</code> i departament <code>Serveis</code>. A continuació, intenta augmentar el sou de tots els empleats en 200. Decideix que aquesta última actualització no s'ha d'aplicar i anul·la tota la transacció amb <code>ROLLBACK</code>.</p>
+</li>
+<li>
+<p>Dins d'una transacció, insereix l'empleat <code>Miquel</code> amb sou <code>1800.00</code>, comissió <code>75</code> i departament <code>Qualitat</code>. Crea el savepoint <code>s1</code>. Després, suma 100 a tots els sous. Reverteix les actualitzacions fins a <code>s1</code> i confirma l'alta de Miquel amb <code>COMMIT</code>.</p>
+</li>
+<li>
+<p>Dins d'una transacció, insereix un nou departament anomenat <code>Màrqueting</code> amb email <code>marketing@empresa.com</code>. Obtín el codi generat automàticament i insereix l'empleada <code>Neus</code> amb sou <code>2200.00</code>, comissió <code>160</code> i aquest departament. Confirma la transacció.</p>
+</li>
+<li>
+<p>Dins d'una transacció, crea un savepoint després d'inserir l'empleada <code>Sònia</code> amb sou <code>2300.00</code>, comissió <code>170</code> i departament <code>Màrqueting</code>. Després, actualitza el sou de tots els empleats del departament <code>Màrqueting</code> sumant-hi 50. Reverteix només la transacció fins al savepoint perquè no s'aplique l'augment i confirma l'alta de Sònia amb <code>COMMIT</code>.</p>
+</li>
+<li>
+<p>Dins d'una transacció, augmenta el sou de l'empleada Laura en 300 i insereix un nou empleat anomenat <code>Berta</code>, amb sou <code>2400.00</code>, comissió <code>180</code> i el mateix departament que Laura. Confirma els dos canvis amb <code>COMMIT</code>.</p>
+</li>
+</ol>
+<h2 id="referencies">Referències</h2>
+<ul>
+<li><a href="https://dev.mysql.com/doc/refman/9.7/en/sql-transactional-statements.html">Transaccions en MySQL</a></li>
+</ul>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.instant", "navigation.expand", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a264c092.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.4e0fa4ba.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
